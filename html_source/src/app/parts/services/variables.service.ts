@@ -111,6 +111,8 @@ export class VariablesService implements OnDestroy {
 
     buildVersion: string | null = null;
 
+    daemonVersion: string | null = null;
+
     testnet = false;
 
     networkType: 'mainnet' | 'testnet' = 'mainnet';

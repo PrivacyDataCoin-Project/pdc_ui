@@ -228,6 +228,7 @@
         "BACK": "Torna indietro",
         "BUILD_VERSION": "Versione build",
         "BUILD_VERSION_COPIED": "La versione build è stata copiata",
+        "DAEMON_VERSION": "Versione",
         "COPY": "Copia",
         "ENTER_CHAR_TO_SEARCH": "Inizia a digitare per cercare",
         "LOADING": "Caricamento...",
@@ -1020,6 +1021,7 @@
         "LOG_OUT_TOOLTIP": "L'opzione di uscita è disponibile solo con la password principale abilitata",
         "SETTINGS": "Impostazioni",
         "SYNCHRONIZATION": {
+            "BLOCK_HEIGHT": "Altezza blocco",
             "COMPLETE": "Completamento",
             "DOWNLOADING": "Download in corso",
             "ERROR": "Errore di sistema",
@@ -1029,7 +1031,8 @@
             "OFFLINE": "Offline",
             "ONLINE": "Online",
             "SLASH": "/",
-            "SYNCING": "Sincronizzazione blockchain"
+            "SYNCING": "Sincronizzazione blockchain",
+            "SYNC_PROGRESS": "Sincronizzazione"
         },
         "TITLE": "Wallet",
         "UPDATE": {

@@ -839,6 +839,7 @@ export class AppComponent implements OnInit, OnDestroy {
                     console.log('Type:', type);
 
                     this.variablesService.buildVersion = buildVersion;
+                    this.variablesService.daemonVersion = version;
                     this.variablesService.testnet = isTestnet;
                     this.variablesService.networkType = type;
 

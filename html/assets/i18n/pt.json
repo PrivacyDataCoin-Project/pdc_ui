@@ -228,6 +228,7 @@
         "BACK": "Voltar",
         "BUILD_VERSION": "Versão da compilação",
         "BUILD_VERSION_COPIED": "A versão de compilação foi copiada",
+        "DAEMON_VERSION": "Versão",
         "COPY": "Copiar",
         "ENTER_CHAR_TO_SEARCH": "Comece a digitar para pesquisar",
         "LOADING": "Carregando...",
@@ -1020,6 +1021,7 @@
         "LOG_OUT_TOOLTIP": "A opção de sair só está disponível com a senha mestre ativada",
         "SETTINGS": "Configurações",
         "SYNCHRONIZATION": {
+            "BLOCK_HEIGHT": "Altura do bloco",
             "COMPLETE": "Conclusão",
             "DOWNLOADING": "Baixando",
             "ERROR": "Erro de sistema",
@@ -1029,7 +1031,8 @@
             "OFFLINE": "Offline",
             "ONLINE": "Online",
             "SLASH": "/",
-            "SYNCING": "Sincronizando blockchain"
+            "SYNCING": "Sincronizando blockchain",
+            "SYNC_PROGRESS": "Sincronização"
         },
         "TITLE": "Carteiras",
         "UPDATE": {

@@ -228,6 +228,7 @@
         "BACK": "Zurück",
         "BUILD_VERSION": "Build-Version",
         "BUILD_VERSION_COPIED": "Build-Version wurde kopiert",
+        "DAEMON_VERSION": "Version",
         "COPY": "Kopieren",
         "ENTER_CHAR_TO_SEARCH": "Fangen Sie an zu tippen, um zu suchen",
         "LOADING": "Laden...",
@@ -1020,6 +1021,7 @@
         "LOG_OUT_TOOLTIP": "Die Option Abmelden ist nur verfügbar, wenn das Master-Passwort aktiviert ist",
         "SETTINGS": "Einstellungen",
         "SYNCHRONIZATION": {
+            "BLOCK_HEIGHT": "Blockhöhe",
             "COMPLETE": "Abschluss",
             "DOWNLOADING": "Herunterladen",
             "ERROR": "Systemfehler",
@@ -1029,7 +1031,8 @@
             "OFFLINE": "Offline",
             "ONLINE": "Online",
             "SLASH": "/",
-            "SYNCING": "Blockchain synchronisieren"
+            "SYNCING": "Blockchain synchronisieren",
+            "SYNC_PROGRESS": "Synchronisierung"
         },
         "TITLE": "Wallets",
         "UPDATE": {

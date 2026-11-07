@@ -228,6 +228,7 @@
         "BACK": "Kembali",
         "BUILD_VERSION": "Versi build",
         "BUILD_VERSION_COPIED": "Versi build telah disalin",
+        "DAEMON_VERSION": "Versi",
         "COPY": "Salin",
         "ENTER_CHAR_TO_SEARCH": "Mulai mengetik untuk mencari",
         "LOADING": "Memuat...",
@@ -1020,6 +1021,7 @@
         "LOG_OUT_TOOLTIP": "Opsi keluar hanya tersedia saat Kata Sandi Utama diaktifkan",
         "SETTINGS": "Pengaturan",
         "SYNCHRONIZATION": {
+            "BLOCK_HEIGHT": "Tinggi blok",
             "COMPLETE": "Selesai",
             "DOWNLOADING": "Mengunduh",
             "ERROR": "Kesalahan sistem",
@@ -1029,7 +1031,8 @@
             "OFFLINE": "Luring",
             "ONLINE": "Daring",
             "SLASH": "/",
-            "SYNCING": "Menyinkronkan blockchain"
+            "SYNCING": "Menyinkronkan blockchain",
+            "SYNC_PROGRESS": "Sinkronisasi"
         },
         "TITLE": "Dompet",
         "UPDATE": {

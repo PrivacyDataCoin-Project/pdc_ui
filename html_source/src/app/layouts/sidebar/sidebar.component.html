@@ -12,7 +12,18 @@
     <footer class="sidebar-footer">
         <app-synchronization-status></app-synchronization-status>
 
-        <ng-container [ngTemplateOutlet]="buildVersion"></ng-container>
+        <p
+            *ngIf="variablesService.daemonVersion"
+            (contextmenu)="
+                variablesService.onContextMenuOnlyCopy(
+                    $event,
+                    (translateService.instant('COMMON.DAEMON_VERSION') ?? 'Daemon version') + ': ' + variablesService.daemonVersion
+                )
+            "
+            class="daemon-version"
+        >
+            {{ 'COMMON.DAEMON_VERSION' | translate }}: {{ variablesService.daemonVersion }}
+        </p>
     </footer>
 </aside>
 
@@ -56,18 +67,4 @@
             </button>
         </li>
     </nav>
-</ng-template>
-
-<ng-template #buildVersion>
-    <p
-        (contextmenu)="
-            variablesService.onContextMenuOnlyCopy(
-                $event,
-                (translateService.instant('COMMON.BUILD_VERSION') ?? 'Build version') + ': ' + variablesService.buildVersion
-            )
-        "
-        class="build-version"
-    >
-        {{ 'COMMON.BUILD_VERSION' | translate }}: {{ variablesService.buildVersion }}
-    </p>
 </ng-template>

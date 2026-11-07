@@ -228,6 +228,7 @@
         "BACK": "Retourner",
         "BUILD_VERSION": "Version de la version",
         "BUILD_VERSION_COPIED": "La version de build a été copiée",
+        "DAEMON_VERSION": "Version",
         "COPY": "Copier",
         "ENTER_CHAR_TO_SEARCH": "Commencez à taper pour chercher",
         "LOADING": "Chargement...",
@@ -1020,6 +1021,7 @@
         "LOG_OUT_TOOLTIP": "L'option Déconnexion est disponible uniquement avec le mot de passe maître activé",
         "SETTINGS": "Paramètres",
         "SYNCHRONIZATION": {
+            "BLOCK_HEIGHT": "Hauteur de bloc",
             "COMPLETE": "Achèvement",
             "DOWNLOADING": "Téléchargement",
             "ERROR": "Erreur système",
@@ -1029,7 +1031,8 @@
             "OFFLINE": "Hors ligne",
             "ONLINE": "En ligne",
             "SLASH": "/",
-            "SYNCING": "Synchronisation de la blockchain"
+            "SYNCING": "Synchronisation de la blockchain",
+            "SYNC_PROGRESS": "Synchronisation"
         },
         "TITLE": "Portefeuilles",
         "UPDATE": {
