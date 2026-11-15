@@ -57,8 +57,10 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 
                     <p class="blocks" *ngIf="variablesService.height_app > 0">
                         <span>{{ 'SIDEBAR.SYNCHRONIZATION.BLOCK_HEIGHT' | translate }}: {{ variablesService.height_app | number }}</span>
-                        <wbr />
-                        <span *ngIf="variablesService.height_max > 0">/{{ variablesService.height_max | number }}</span>
+                        <ng-container *ngIf="!isSyncComplete">
+                            <wbr />
+                            <span *ngIf="variablesService.height_max > 0">/{{ variablesService.height_max | number }}</span>
+                        </ng-container>
                     </p>
                 </ng-container>
 
@@ -203,6 +205,10 @@ export class SynchronizationStatusComponent {
 
     get syncProgressText(): string {
         return this.syncProgressValue >= 100 ? '100.00' : this.syncProgressValue.toFixed(2);
+    }
+
+    get isSyncComplete(): boolean {
+        return this.syncProgressValue >= 100;
     }
 
     getUpdate(): void {
