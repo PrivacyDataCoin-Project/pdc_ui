@@ -113,6 +113,8 @@
         "INVALID_THRESHOLD": "Enter a positive amount up to 18446744.073709551615 PDC with at most 12 decimal places.",
         "PASSWORD": "Application password",
         "WARNING": "The fee is charged even if only one output is selected. This may require several transactions and confirmation time. The failed payment will not be sent automatically.",
+        "MANUAL_WARNING": "The fee is charged even if only one output is selected. This may require several transactions and confirmation time.",
+        "CLOSE": "Close",
         "CONFIRM": "Confirm and send consolidation",
         "PENDING": "Creating consolidation...",
         "SUCCESS": "Processed {{swept}} of {{total}} eligible outputs. Wait for confirmation before trying again. Transaction:",

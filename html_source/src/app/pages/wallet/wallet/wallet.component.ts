@@ -14,6 +14,7 @@ import { Wallet } from '@api/models/wallet.model';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterEvent } from '@angular/router';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { SweepBelowDialogComponent } from '../sweep-below/sweep-below-dialog.component';
 
 interface Tab {
     id: string;
@@ -318,6 +319,14 @@ export class WalletComponent implements OnInit, OnDestroy {
 
     exportHistory(): void {
         this._matDialog.open(ExportHistoryModalComponent);
+    }
+
+    openSweepBelow(): void {
+        const wallet = this.variablesService.current_wallet;
+        if (!wallet || !this.walletLoaded || wallet.is_watch_only) {
+            return;
+        }
+        this._matDialog.open(SweepBelowDialogComponent, { data: wallet });
     }
 
     ngOnDestroy(): void {

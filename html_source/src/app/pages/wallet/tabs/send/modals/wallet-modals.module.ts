@@ -13,6 +13,7 @@ import { CustomNumberFormatPipe } from '@parts/pipes/custom-number.pipe';
 import { MatDividerModule } from '@angular/material/divider';
 import { GetLogoByAssetInfoPipe } from '@parts/pipes/get-logo-by-asset-info.pipe';
 import { TooltipDirective } from '@parts/directives';
+import { SweepBelowComponent } from '../../../sweep-below/sweep-below.component';
 
 @NgModule({
     declarations: [SendModalComponent, SendDetailsModalComponent],
@@ -31,6 +32,7 @@ import { TooltipDirective } from '@parts/directives';
         GetLogoByAssetInfoPipe,
         IntToMoneyPipeModule,
         TooltipDirective,
+        SweepBelowComponent,
     ],
     exports: [SendModalComponent, SendDetailsModalComponent],
 })

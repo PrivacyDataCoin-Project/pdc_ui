@@ -1,6 +1,5 @@
 import {
     ChangeDetectionStrategy,
-    ChangeDetectorRef,
     Component,
     ElementRef,
     EventEmitter,
@@ -22,17 +21,9 @@ import {
 import { BehaviorSubject, Subject } from 'rxjs';
 import { VariablesService } from '@parts/services/variables.service';
 import { filter, takeUntil } from 'rxjs/operators';
-import { BLOCK_EXPLORER_TN_TX_URL_PREFIX, BLOCK_EXPLORER_TX_URL_PREFIX, MIXIN } from '@parts/data/constants';
-import { PDC_ASSET_INFO } from '@parts/data/pdc-assets-info';
+import { BLOCK_EXPLORER_TN_TX_URL_PREFIX, BLOCK_EXPLORER_TX_URL_PREFIX } from '@parts/data/constants';
 import { extractErrorCode } from '@parts/utils/extract-error-code';
-import { FormControl, Validators } from '@angular/forms';
-import { BigNumber } from 'bignumber.js';
 import { Wallet } from '@api/models/wallet.model';
-
-interface SweepResponse {
-    result?: { tx_hash: string; outs_swept: number; outs_total: number };
-    error?: { message: string };
-}
 
 const successfulStatuses: string[] = [
     StatusCurrentActionState.STATE_SENDING,
@@ -74,31 +65,15 @@ export class SendDetailsModalComponent implements OnInit, OnDestroy {
 
     success = false;
 
-    readonly sweepThreshold = new FormControl('', {
-        nonNullable: true,
-        validators: [Validators.required, Validators.pattern(/^\d+(?:\.\d{1,12})?$/)],
-    });
-
-    readonly sweepPassword = new FormControl('', { nonNullable: true });
-
     sweepOpen = false;
     sweepPending = false;
-    sweepError = '';
-    sweepResult: SweepResponse['result'];
-    sweepAddress = '';
-    sweepFee = '';
-    private sweepFeeAtomic: BigNumber;
-    private sweepWalletId: number;
-    private sweepMixin: number;
-    private sweepWatchOnly = false;
 
     private destroy$: Subject<void> = new Subject<void>();
 
     constructor(
         private backendService: BackendService,
         public variablesService: VariablesService,
-        private renderer: Renderer2,
-        private changeDetector: ChangeDetectorRef
+        private renderer: Renderer2
     ) {}
 
     get currentActionState(): CurrentActionState {
@@ -122,19 +97,7 @@ export class SendDetailsModalComponent implements OnInit, OnDestroy {
     }
 
     get canSweep(): boolean {
-        return !this.sweepWatchOnly && extractErrorCode(this.responseData$.value?.error_code) === 'TX_IS_TOO_BIG';
-    }
-
-    get sweepThresholdValid(): boolean {
-        if (this.sweepThreshold.invalid) {
-            return false;
-        }
-        const amount = new BigNumber(this.sweepThreshold.value).shiftedBy(PDC_ASSET_INFO.decimal_point);
-        return amount.isInteger() && amount.gt(0) && amount.lte('18446744073709551615');
-    }
-
-    get sweepPasswordValid(): boolean {
-        return !this.variablesService.appPass || this.sweepPassword.value === this.variablesService.appPass;
+        return !this.wallet.is_watch_only && extractErrorCode(this.responseData$.value?.error_code) === 'TX_IS_TOO_BIG';
     }
 
     ngOnInit(): void {
@@ -142,12 +105,6 @@ export class SendDetailsModalComponent implements OnInit, OnDestroy {
         const { appUseTor } = this.variablesService.settings;
         const wallet = this.wallet;
         const wallet_id = wallet.wallet_id;
-        this.sweepWalletId = wallet.wallet_id;
-        this.sweepAddress = wallet.address;
-        this.sweepWatchOnly = wallet.is_watch_only;
-        this.sweepMixin = wallet.is_auditable ? 0 : MIXIN;
-        this.sweepFee = this.variablesService.default_fee;
-        this.sweepFeeAtomic = new BigNumber(this.variablesService.default_fee_big);
 
         if (appUseTor) {
             this.backendService.handleCurrentActionState$.pipe(filter(Boolean), takeUntil(this.destroy$)).subscribe({
@@ -210,45 +167,6 @@ export class SendDetailsModalComponent implements OnInit, OnDestroy {
 
     isFailed(action: CurrentActionState): boolean {
         return failedStatuses.includes(action && action.status);
-    }
-
-    sweepBelow(): void {
-        if (!this.canSweep || !this.sweepThresholdValid || !this.sweepPasswordValid || this.sweepPending || this.sweepResult || !this.sweepAddress) {
-            return;
-        }
-        const amount = new BigNumber(this.sweepThreshold.value).shiftedBy(PDC_ASSET_INFO.decimal_point);
-        this.sweepPending = true;
-        this.sweepError = '';
-        this.backendService
-            .callWalletRpcAsync<SweepResponse>(this.sweepWalletId, {
-                id: 0,
-                jsonrpc: '2.0',
-                method: 'sweep_below',
-                params: {
-                    address: this.sweepAddress,
-                    amount,
-                    fee: this.sweepFeeAtomic,
-                    mixin: this.sweepMixin,
-                    payment_id_hex: '',
-                },
-            })
-            .pipe(takeUntil(this.destroy$))
-            .subscribe({
-                next: (response) => {
-                    this.sweepPending = false;
-                    if (response?.result?.tx_hash && response.result.outs_swept > 0) {
-                        this.sweepResult = response.result;
-                    } else {
-                        this.sweepError = response?.error?.message || 'SWEEP_BELOW.ERROR';
-                    }
-                    this.changeDetector.markForCheck();
-                },
-                error: (error: Error) => {
-                    this.sweepPending = false;
-                    this.sweepError = error.message || 'SWEEP_BELOW.ERROR';
-                    this.changeDetector.markForCheck();
-                },
-            });
     }
 
     private scrollToBottomDetailsList(): void {

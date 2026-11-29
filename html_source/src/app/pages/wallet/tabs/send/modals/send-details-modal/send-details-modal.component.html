@@ -135,37 +135,12 @@
                 <button *ngIf="!sweepOpen" type="button" class="outline big w-100" (click)="sweepOpen = true">
                     {{ 'SWEEP_BELOW.OPEN' | translate }}
                 </button>
-                <div *ngIf="sweepOpen">
-                    <p class="mb-1">{{ 'SWEEP_BELOW.EXPLANATION' | translate }}</p>
-                    <p class="mb-1 word-break-break-all">{{ 'SWEEP_BELOW.ADDRESS' | translate }}: {{ sweepAddress }}</p>
-                    <p class="mb-1">{{ 'SWEEP_BELOW.FEE' | translate }}: {{ sweepFee }} PDC</p>
-                    <fieldset class="form__field">
-                        <label for="sweep-threshold">{{ 'SWEEP_BELOW.THRESHOLD' | translate }}</label>
-                        <input id="sweep-threshold" class="form__field--input" type="text" inputmode="decimal" [formControl]="sweepThreshold" [readonly]="sweepPending || !!sweepResult" />
-                    </fieldset>
-                    <p *ngIf="sweepThreshold.touched && !sweepThresholdValid" class="color-red">
-                        {{ 'SWEEP_BELOW.INVALID_THRESHOLD' | translate }}
-                    </p>
-                    <p class="mb-1">{{ 'SWEEP_BELOW.WARNING' | translate }}</p>
-                    <fieldset *ngIf="variablesService.appPass" class="form__field">
-                        <label for="sweep-password">{{ 'SWEEP_BELOW.PASSWORD' | translate }}</label>
-                        <input id="sweep-password" class="form__field--input" type="password" [formControl]="sweepPassword" [readonly]="sweepPending || !!sweepResult" />
-                    </fieldset>
-                    <p *ngIf="sweepError" class="color-red">{{ sweepError | translate }}</p>
-                    <p *ngIf="sweepResult" class="color-primary">
-                        {{ 'SWEEP_BELOW.SUCCESS' | translate: { swept: sweepResult.outs_swept, total: sweepResult.outs_total } }}
-                        <span class="word-break-break-all">{{ sweepResult.tx_hash }}</span>
-                    </p>
-                    <button
-                        *ngIf="!sweepResult"
-                        type="button"
-                        class="primary big w-100"
-                        [disabled]="!sweepThresholdValid || !sweepPasswordValid || sweepPending"
-                        (click)="sweepBelow()"
-                    >
-                        {{ (sweepPending ? 'SWEEP_BELOW.PENDING' : 'SWEEP_BELOW.CONFIRM') | translate }}
-                    </button>
-                </div>
+                <pdc-sweep-below
+                    *ngIf="sweepOpen"
+                    [wallet]="wallet"
+                    [afterFailedPayment]="true"
+                    (pendingChange)="sweepPending = $event"
+                ></pdc-sweep-below>
             </div>
         </div>
         <div class="controls" fxFlex="0 0 auto">

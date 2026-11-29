@@ -73,6 +73,16 @@
             </ng-container>
 
             <button
+                *ngIf="!variablesService.current_wallet.is_watch_only"
+                (click)="openSweepBelow()"
+                [disabled]="!walletLoaded"
+                mat-menu-item
+            >
+                <mat-icon svgIcon="pdc-update"></mat-icon>
+                <span>{{ 'SWEEP_BELOW.OPEN' | translate }}</span>
+            </button>
+
+            <button
                 (click)="exportHistory()"
                 [disabled]="variablesService.current_wallet.history.length <= 0 || !variablesService.current_wallet.loaded"
                 mat-menu-item
