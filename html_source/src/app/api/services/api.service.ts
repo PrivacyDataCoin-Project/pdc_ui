@@ -12,7 +12,7 @@ export class ApiService {
     private _httpClient = inject(HttpClient);
 
     getWrapInfo(): Observable<WrapInfo> {
-        return this._httpClient.get<WrapInfo>('https://wrapped.pdc.org/api2/get_wrap_info');
+        return this._httpClient.get<WrapInfo>('https://wrapped.privacydatacoin.com/api2/get_wrap_info');
     }
 
     getVerifiedAssetInfoWhitelist(type: 'mainnet' | 'testnet'): Observable<{
