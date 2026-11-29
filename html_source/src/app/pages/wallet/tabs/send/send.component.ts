@@ -20,6 +20,7 @@ import {
 } from '@parts/data/constants';
 import { moneyToInt } from '@parts/functions/money-to-int';
 import { DeeplinkResponse } from '@api/models/deeplink.model';
+import { Wallet } from '@api/models/wallet.model';
 
 export interface TransferDestinationsFormValue {
     address: string;
@@ -90,6 +91,8 @@ export class SendComponent implements OnDestroy {
 
     job_id: number;
 
+    sendingWallet: Wallet;
+
     is_send_modal_state = false;
 
     is_send_details_modal_state = false;
@@ -158,7 +161,9 @@ export class SendComponent implements OnDestroy {
     }
 
     submit(): void {
-        this._backend_service.sendMoney(this.getTransferParams(), (job_id: number) => {
+        const params = this.getTransferParams();
+        this.sendingWallet = this.variables_service.current_wallet;
+        this._backend_service.sendMoney(params, (job_id: number) => {
             this._ng_zone.run(() => {
                 this.job_id = job_id;
                 this.is_send_details_modal_state = true;
