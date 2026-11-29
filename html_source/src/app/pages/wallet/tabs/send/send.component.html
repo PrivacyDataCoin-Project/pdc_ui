@@ -33,6 +33,7 @@
     (event_close)="handeCloseSendDetailsModal($event)"
     *ngIf="is_send_details_modal_state"
     [job_id]="job_id"
+    [wallet]="sendingWallet"
 ></app-send-details-modal>
 
 <ng-template #skeletonTemplate>

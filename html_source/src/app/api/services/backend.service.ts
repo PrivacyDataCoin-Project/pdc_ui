@@ -975,6 +975,44 @@ export class BackendService {
         this.runCommand(Commands.call_wallet_rpc, params, callback);
     }
 
+    callWalletRpcAsync<T>(walletId: number, params: ParamsCallRpc): Observable<T> {
+        return new Observable<T>((observer) => {
+            if (!this.backendObject?.[Commands.async_call_2a] || !this.backendObject?.[Commands.call_wallet_rpc]) {
+                observer.error(new Error('Wallet RPC is unavailable'));
+                return;
+            }
+
+            let jobId: number | undefined;
+            const earlyResults = new Map<number, T>();
+            const subscription = this.dispatchAsyncCallResult$.subscribe(({ job_id, response }: AsyncCommandResults<T>) => {
+                if (jobId === undefined) {
+                    earlyResults.set(job_id, response);
+                } else if (job_id === jobId) {
+                    observer.next(response);
+                    observer.complete();
+                }
+            });
+
+            this.runCommand(Commands.async_call_2a, [Commands.call_wallet_rpc, String(walletId), params], (_status, data) => {
+                if (observer.closed) {
+                    return;
+                }
+                if (!Number.isSafeInteger(data?.job_id)) {
+                    observer.error(new Error('Could not start wallet RPC'));
+                    return;
+                }
+                jobId = data.job_id;
+                if (earlyResults.has(jobId)) {
+                    observer.next(earlyResults.get(jobId));
+                    observer.complete();
+                }
+                earlyResults.clear();
+            });
+
+            return () => subscription.unsubscribe();
+        });
+    }
+
     private informerRun(error: string, params, command: string): void {
         let error_translate = '';
         const errorCode = extractErrorCode(error);

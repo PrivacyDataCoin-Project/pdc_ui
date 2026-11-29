@@ -104,6 +104,20 @@
         "TEXT1": "Add recipient",
         "TEXT2": "You can add another address for destination."
     },
+    "SWEEP_BELOW": {
+        "OPEN": "Consolidate small outputs",
+        "EXPLANATION": "Create a separate transaction to your own address using spendable native PDC outputs below the threshold.",
+        "ADDRESS": "Your address",
+        "FEE": "Network fee",
+        "THRESHOLD": "Output threshold (PDC, exclusive)",
+        "INVALID_THRESHOLD": "Enter a positive amount up to 18446744.073709551615 PDC with at most 12 decimal places.",
+        "PASSWORD": "Application password",
+        "WARNING": "The fee is charged even if only one output is selected. This may require several transactions and confirmation time. The failed payment will not be sent automatically.",
+        "CONFIRM": "Confirm and send consolidation",
+        "PENDING": "Creating consolidation...",
+        "SUCCESS": "Processed {{swept}} of {{total}} eligible outputs. Wait for confirmation before trying again. Transaction:",
+        "ERROR": "Could not consolidate outputs."
+    },
     "ASSETS": {
         "DROP_DOWN_MENU": {
             "ASSET_DETAILS": "Asset Details",
