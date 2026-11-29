@@ -29,6 +29,41 @@ import { MatTooltipModule } from '@angular/material/tooltip';
                 <div *ngIf="variablesService.daemon_state === 2" class="online">
                     <span>{{ 'SIDEBAR.SYNCHRONIZATION.ONLINE' | translate }}</span>
                 </div>
+
+                <ng-container *ngIf="variablesService.daemon_state === 2">
+                    <div class="progress-bar-container">
+                        <div class="syncing">
+                            <div
+                                class="progress-bar"
+                                role="progressbar"
+                                [attr.aria-valuenow]="syncProgressValue"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                            >
+                                <div [style.width]="syncProgressValue + '%'" class="fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="blocks">
+                        <mat-icon
+                            class="mr-0_5"
+                            style="width: 1.2rem; height: 1.2rem; font-size: 1.2rem; color: var(--block-sync)"
+                            svgIcon="pdc-block-sync"
+                            aria-hidden="true"
+                        ></mat-icon>
+                        <span>{{ 'SIDEBAR.SYNCHRONIZATION.SYNC_PROGRESS' | translate }}: {{ syncProgressText }}%</span>
+                    </p>
+
+                    <p class="blocks" *ngIf="variablesService.height_app > 0">
+                        <span>{{ 'SIDEBAR.SYNCHRONIZATION.BLOCK_HEIGHT' | translate }}: {{ variablesService.height_app | number }}</span>
+                        <ng-container *ngIf="!isSyncComplete">
+                            <wbr />
+                            <span *ngIf="variablesService.height_max > 0">/{{ variablesService.height_max | number }}</span>
+                        </ng-container>
+                    </p>
+                </ng-container>
+
                 <div *ngIf="variablesService.daemon_state === 3" class="loading">
                     {{ 'SIDEBAR.SYNCHRONIZATION.LOADING' | translate }}
                 </div>
@@ -155,6 +190,26 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 })
 export class SynchronizationStatusComponent {
     constructor(public variablesService: VariablesService, private backend: BackendService) {}
+
+    get syncProgressValue(): number {
+        const { height_app, height_max } = this.variablesService;
+        if (!height_max || height_max <= 0) {
+            return 100;
+        }
+        const value = Math.floor(((height_app * 100) / height_max) * 100) / 100;
+        if (value < 0) {
+            return 0;
+        }
+        return value >= 100 ? 100 : value;
+    }
+
+    get syncProgressText(): string {
+        return this.syncProgressValue >= 100 ? '100.00' : this.syncProgressValue.toFixed(2);
+    }
+
+    get isSyncComplete(): boolean {
+        return this.syncProgressValue >= 100;
+    }
 
     getUpdate(): void {
         this.backend.openUrlInBrowser(DOWNLOADS_PAGE_URL);

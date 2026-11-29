@@ -228,6 +228,7 @@
         "BACK": "Retourner",
         "BUILD_VERSION": "Version de la version",
         "BUILD_VERSION_COPIED": "La version de build a été copiée",
+        "DAEMON_VERSION": "Version",
         "COPY": "Copier",
         "ENTER_CHAR_TO_SEARCH": "Commencez à taper pour chercher",
         "LOADING": "Chargement...",
@@ -922,11 +923,12 @@
         "WRAP": {
             "ESTIMATE": "Estimations de transaction",
             "FEE": "Frais de transaction Ethereum :",
-            "MAIN_TEXT": "Cette transaction créera du wPdc (\"Pdc 'Wrapped'\") qui sera envoyé à l'adresse spécifiée sur le réseau Ethereum.",
+            "MAIN_TEXT": "This transaction will create PDCX (Wrapped PDC) which will be sent to the specified address.",
             "TITLE": "'Wrap'",
             "WILL_RECEIVE": "Vous recevrez :",
             "PDC": "PDC",
-            "wPDC": "wPDC"
+            "wPDC": "PDCX",
+            "PDCX": "PDCX"
         }
     },
     "SEND_DETAILS_MODAL": {
@@ -963,7 +965,8 @@
                     "LABEL1": "Compagnon Pdc",
                     "LABEL2": "Secret",
                     "LABEL3": "Port",
-                    "LABEL4": "(Nécessite un mot de passe maître)"
+                    "LABEL4": "(Nécessite un mot de passe maître)",
+                    "LABEL5": "Utilise le portefeuille sélectionné dans la barre latérale"
                 }
             }
         },
@@ -1018,6 +1021,7 @@
         "LOG_OUT_TOOLTIP": "L'option Déconnexion est disponible uniquement avec le mot de passe maître activé",
         "SETTINGS": "Paramètres",
         "SYNCHRONIZATION": {
+            "BLOCK_HEIGHT": "Hauteur de bloc",
             "COMPLETE": "Achèvement",
             "DOWNLOADING": "Téléchargement",
             "ERROR": "Erreur système",
@@ -1027,7 +1031,8 @@
             "OFFLINE": "Hors ligne",
             "ONLINE": "En ligne",
             "SLASH": "/",
-            "SYNCING": "Synchronisation de la blockchain"
+            "SYNCING": "Synchronisation de la blockchain",
+            "SYNC_PROGRESS": "Synchronisation"
         },
         "TITLE": "Portefeuilles",
         "UPDATE": {

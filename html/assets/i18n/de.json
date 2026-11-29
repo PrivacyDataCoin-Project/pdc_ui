@@ -228,6 +228,7 @@
         "BACK": "Zurück",
         "BUILD_VERSION": "Build-Version",
         "BUILD_VERSION_COPIED": "Build-Version wurde kopiert",
+        "DAEMON_VERSION": "Version",
         "COPY": "Kopieren",
         "ENTER_CHAR_TO_SEARCH": "Fangen Sie an zu tippen, um zu suchen",
         "LOADING": "Laden...",
@@ -922,11 +923,12 @@
         "WRAP": {
             "ESTIMATE": "Transaktionsschätzungen",
             "FEE": "Ethereum Txn-Gebühr:",
-            "MAIN_TEXT": "Diese Transaktion erstellt wPdc (\"Wrapped Pdc\"), das an die angegebene Adresse im Ethereum-Netzwerk gesendet wird.",
+            "MAIN_TEXT": "This transaction will create PDCX (Wrapped PDC) which will be sent to the specified address.",
             "TITLE": "Wrap",
             "WILL_RECEIVE": "Sie erhalten:",
             "PDC": "PDC",
-            "wPDC": "wPDC"
+            "wPDC": "PDCX",
+            "PDCX": "PDCX"
         }
     },
     "SEND_DETAILS_MODAL": {
@@ -963,7 +965,8 @@
                     "LABEL1": "Pdc Companion",
                     "LABEL2": "Geheimnis",
                     "LABEL3": "Port",
-                    "LABEL4": "(Benötigt Master-Passwort)"
+                    "LABEL4": "(Benötigt Master-Passwort)",
+                    "LABEL5": "Verwendet das in der Seitenleiste ausgewählte Wallet"
                 }
             }
         },
@@ -1018,6 +1021,7 @@
         "LOG_OUT_TOOLTIP": "Die Option Abmelden ist nur verfügbar, wenn das Master-Passwort aktiviert ist",
         "SETTINGS": "Einstellungen",
         "SYNCHRONIZATION": {
+            "BLOCK_HEIGHT": "Blockhöhe",
             "COMPLETE": "Abschluss",
             "DOWNLOADING": "Herunterladen",
             "ERROR": "Systemfehler",
@@ -1027,7 +1031,8 @@
             "OFFLINE": "Offline",
             "ONLINE": "Online",
             "SLASH": "/",
-            "SYNCING": "Blockchain synchronisieren"
+            "SYNCING": "Blockchain synchronisieren",
+            "SYNC_PROGRESS": "Synchronisierung"
         },
         "TITLE": "Wallets",
         "UPDATE": {

@@ -101,8 +101,8 @@ export class AppComponent implements OnInit, OnDestroy {
 
                 this._backendService.webkitLaunchedScript();
 
-                this._backendService.start_backend(false, '127.0.0.1', 11512);
-
+                // Subscribe to daemon/wallet signals before start_backend so the
+                // first update_daemon_state is not lost (C++ also defers start).
                 this._backendService.eventSubscribe(Commands.quit_requested, () => {
                     if (this.onQuitRequest) {
                         return;
@@ -269,6 +269,8 @@ export class AppComponent implements OnInit, OnDestroy {
                         }
                     });
                 });
+
+                this._backendService.start_backend(false, '127.0.0.1', 11512);
 
                 this._backendService.eventSubscribe(Commands.money_transfer, (data) => {
                     console.log('----------------- money_transfer -----------------');
@@ -837,6 +839,7 @@ export class AppComponent implements OnInit, OnDestroy {
                     console.log('Type:', type);
 
                     this.variablesService.buildVersion = buildVersion;
+                    this.variablesService.daemonVersion = version;
                     this.variablesService.testnet = isTestnet;
                     this.variablesService.networkType = type;
 
@@ -977,7 +980,8 @@ export class AppComponent implements OnInit, OnDestroy {
     }
 
     private _initAssetPricePolling(): void {
-        interval(600000)
+        // Trade USD book TTL is 60s — refresh sidebar portfolio marks on the same cadence.
+        interval(60_000)
             .pipe(takeUntil(this._destroy$))
             .subscribe({
                 next: () => {

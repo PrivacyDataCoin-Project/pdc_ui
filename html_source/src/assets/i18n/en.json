@@ -228,6 +228,7 @@
         "BACK": "Go back",
         "BUILD_VERSION": "Build version",
         "BUILD_VERSION_COPIED": "Build version was copied",
+        "DAEMON_VERSION": "Version",
         "COPY": "Copy",
         "ENTER_CHAR_TO_SEARCH": "Start typing to search",
         "LOADING": "Loading...",
@@ -922,11 +923,12 @@
         "WRAP": {
             "ESTIMATE": "Transaction Estimates",
             "FEE": "Ethereum Txn Fee:",
-            "MAIN_TEXT": "This transaction will create wPdc (\"Wrapped Pdc\") which will be sent to the specified address on the Ethereum network.",
+            "MAIN_TEXT": "This transaction will create PDCX (Wrapped PDC) which will be sent to the specified address.",
             "TITLE": "Wrap",
             "WILL_RECEIVE": "You'll receive:",
             "PDC": "PDC",
-            "wPDC": "wPDC"
+            "wPDC": "PDCX",
+            "PDCX": "PDCX"
         }
     },
     "SEND_DETAILS_MODAL": {
@@ -963,7 +965,8 @@
                     "LABEL1": "Pdc Companion",
                     "LABEL2": "Secret",
                     "LABEL3": "Port",
-                    "LABEL4": "(Requires master password)"
+                    "LABEL4": "(Requires master password)",
+                    "LABEL5": "Uses the wallet selected in the sidebar"
                 }
             }
         },
@@ -1018,6 +1021,7 @@
         "LOG_OUT_TOOLTIP": "Logout option available only with Master Password enabled",
         "SETTINGS": "Settings",
         "SYNCHRONIZATION": {
+            "BLOCK_HEIGHT": "Block height",
             "COMPLETE": "Completion",
             "DOWNLOADING": "Downloading",
             "ERROR": "System error",
@@ -1027,7 +1031,8 @@
             "OFFLINE": "Offline",
             "ONLINE": "Online",
             "SLASH": "/",
-            "SYNCING": "Syncing blockchain"
+            "SYNCING": "Syncing blockchain",
+            "SYNC_PROGRESS": "Sync"
         },
         "TITLE": "Wallets",
         "UPDATE": {

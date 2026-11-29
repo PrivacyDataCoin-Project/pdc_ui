@@ -228,6 +228,7 @@
         "BACK": "Torna indietro",
         "BUILD_VERSION": "Versione build",
         "BUILD_VERSION_COPIED": "La versione build è stata copiata",
+        "DAEMON_VERSION": "Versione",
         "COPY": "Copia",
         "ENTER_CHAR_TO_SEARCH": "Inizia a digitare per cercare",
         "LOADING": "Caricamento...",
@@ -922,11 +923,12 @@
         "WRAP": {
             "ESTIMATE": "Stime della transazione",
             "FEE": "Commissione transazione Ethereum:",
-            "MAIN_TEXT": "Questa transazione creerà wPdc (\"Wrapped Pdc\") che verrà inviato all'indirizzo specificato sulla rete Ethereum.",
+            "MAIN_TEXT": "This transaction will create PDCX (Wrapped PDC) which will be sent to the specified address.",
             "TITLE": "Wrap",
             "WILL_RECEIVE": "Riceverai:",
             "PDC": "PDC",
-            "wPDC": "wPDC"
+            "wPDC": "PDCX",
+            "PDCX": "PDCX"
         }
     },
     "SEND_DETAILS_MODAL": {
@@ -963,7 +965,8 @@
                     "LABEL1": "Pdc Companion",
                     "LABEL2": "Segreto",
                     "LABEL3": "Porta",
-                    "LABEL4": "(Richiede password principale)"
+                    "LABEL4": "(Richiede password principale)",
+                    "LABEL5": "Usa il wallet selezionato nella barra laterale"
                 }
             }
         },
@@ -1018,6 +1021,7 @@
         "LOG_OUT_TOOLTIP": "L'opzione di uscita è disponibile solo con la password principale abilitata",
         "SETTINGS": "Impostazioni",
         "SYNCHRONIZATION": {
+            "BLOCK_HEIGHT": "Altezza blocco",
             "COMPLETE": "Completamento",
             "DOWNLOADING": "Download in corso",
             "ERROR": "Errore di sistema",
@@ -1027,7 +1031,8 @@
             "OFFLINE": "Offline",
             "ONLINE": "Online",
             "SLASH": "/",
-            "SYNCING": "Sincronizzazione blockchain"
+            "SYNCING": "Sincronizzazione blockchain",
+            "SYNC_PROGRESS": "Sincronizzazione"
         },
         "TITLE": "Wallet",
         "UPDATE": {
