@@ -117,6 +117,8 @@
         "CLOSE": "Close",
         "CONFIRM": "Confirm and send consolidation",
         "PENDING": "Creating consolidation...",
+        "CONTINUE": "Consolidate remaining outputs",
+        "REMAINING": "{{remaining}} eligible outputs remain after {{transactions}} transaction(s). One transaction fits only a limited number of inputs, so repeat until none remain.",
         "SUCCESS": "Processed {{swept}} of {{total}} eligible outputs. Wait for confirmation before trying again. Transaction:",
         "ERROR": "Could not consolidate outputs."
     },

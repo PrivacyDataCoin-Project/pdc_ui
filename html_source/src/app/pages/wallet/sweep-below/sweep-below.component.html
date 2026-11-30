@@ -18,12 +18,15 @@
     {{ 'SWEEP_BELOW.SUCCESS' | translate: { swept: sweepResult.outs_swept, total: sweepResult.outs_total } }}
     <span class="word-break-break-all">{{ sweepResult.tx_hash }}</span>
 </p>
+<p *ngIf="sweepResult && sweepRemaining > 0" class="mb-1">
+    {{ 'SWEEP_BELOW.REMAINING' | translate: { remaining: sweepRemaining, transactions: sweepTransactions } }}
+</p>
 <button
-    *ngIf="!sweepResult"
+    *ngIf="!sweepResult || sweepRemaining > 0"
     type="button"
     class="primary big w-100"
     [disabled]="!sweepThresholdValid || !sweepPasswordValid || sweepPending"
     (click)="sweepBelow()"
 >
-    {{ (sweepPending ? 'SWEEP_BELOW.PENDING' : 'SWEEP_BELOW.CONFIRM') | translate }}
+    {{ (sweepPending ? 'SWEEP_BELOW.PENDING' : sweepTransactions > 0 ? 'SWEEP_BELOW.CONTINUE' : 'SWEEP_BELOW.CONFIRM') | translate }}
 </button>

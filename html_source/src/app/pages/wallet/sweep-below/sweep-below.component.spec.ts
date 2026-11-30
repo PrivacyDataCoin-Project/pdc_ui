@@ -61,6 +61,24 @@ describe('SweepBelowComponent', () => {
         expect(pending).toEqual([true, false]);
     });
 
+    it('allows continuing only while eligible outputs remain', () => {
+        const second = new Subject<any>();
+        backend.callWalletRpcAsync.and.returnValues(response, second);
+        component.sweepThreshold.setValue('2.5');
+        component.sweepPassword.setValue('secret');
+        component.sweepBelow();
+        response.next({ result: { tx_hash: 'hash1', outs_swept: 5, outs_total: 12 } });
+        expect(component.sweepRemaining).toBe(7);
+        component.sweepBelow();
+        expect(backend.callWalletRpcAsync).toHaveBeenCalledTimes(2);
+        expect(component.sweepResult).toBeUndefined();
+        second.next({ result: { tx_hash: 'hash2', outs_swept: 7, outs_total: 7 } });
+        expect(component.sweepRemaining).toBe(0);
+        expect(component.sweepTransactions).toBe(2);
+        component.sweepBelow();
+        expect(backend.callWalletRpcAsync).toHaveBeenCalledTimes(2);
+    });
+
     it('does not send for watch-only wallets and shows RPC failures', () => {
         component.wallet = { ...wallet, is_watch_only: true } as Wallet;
         component.ngOnInit();

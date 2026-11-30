@@ -37,6 +37,8 @@ export class SweepBelowComponent implements OnInit, OnDestroy {
     sweepPending = false;
     sweepError = '';
     sweepResult: SweepResponse['result'];
+    sweepRemaining = 0;
+    sweepTransactions = 0;
     sweepAddress = '';
     sweepFee = '';
     private sweepFeeAtomic: BigNumber;
@@ -78,9 +80,14 @@ export class SweepBelowComponent implements OnInit, OnDestroy {
     }
 
     sweepBelow(): void {
-        if (this.sweepWatchOnly || !this.sweepThresholdValid || !this.sweepPasswordValid || this.sweepPending || this.sweepResult || !this.sweepAddress) {
+        if (this.sweepWatchOnly || !this.sweepThresholdValid || !this.sweepPasswordValid || this.sweepPending || !this.sweepAddress) {
             return;
         }
+        // a finished batch may only be followed by another one when eligible outputs are left
+        if (this.sweepResult && this.sweepRemaining <= 0) {
+            return;
+        }
+        this.sweepResult = undefined;
         const amount = new BigNumber(this.sweepThreshold.value).shiftedBy(PDC_ASSET_INFO.decimal_point);
         this.setPending(true);
         this.sweepError = '';
@@ -103,6 +110,8 @@ export class SweepBelowComponent implements OnInit, OnDestroy {
                     this.setPending(false);
                     if (response?.result?.tx_hash && response.result.outs_swept > 0) {
                         this.sweepResult = response.result;
+                        this.sweepTransactions++;
+                        this.sweepRemaining = Math.max(0, response.result.outs_total - response.result.outs_swept);
                     } else {
                         this.sweepError = response?.error?.message || 'SWEEP_BELOW.ERROR';
                     }
