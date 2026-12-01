@@ -3,6 +3,8 @@ import { BigNumber } from 'bignumber.js';
 // \(2^{64}-1\) => (18,446,744,073,709,551,615)
 export const MAXIMUM_VALUE = BigNumber('18446744073709551615');
 export const MIXIN = 15; // default mixin value
+/** Soft wallet input cap (CURRENCY_TX_PRACTICAL_MAX_INPUTS). Use for sweep_below max_inputs. */
+export const PRACTICAL_MAX_INPUTS = 80;
 export const RCV_ADDR_QR_SCALE = 1.5; // scale factor for QR code
 
 export const AUDITABLE_WALLET_HELP_PAGE = 'docs.privacydatacoin.com/wallets/gui.html';
