@@ -21,6 +21,7 @@ import {
 import { moneyToInt } from '@parts/functions/money-to-int';
 import { DeeplinkResponse } from '@api/models/deeplink.model';
 import { Wallet } from '@api/models/wallet.model';
+import { TransferParams } from '@api/models/transfer.model';
 
 export interface TransferDestinationsFormValue {
     address: string;
@@ -93,6 +94,8 @@ export class SendComponent implements OnDestroy {
 
     sendingWallet: Wallet;
 
+    lastTransferParams: TransferParams;
+
     is_send_modal_state = false;
 
     is_send_details_modal_state = false;
@@ -162,6 +165,7 @@ export class SendComponent implements OnDestroy {
 
     submit(): void {
         const params = this.getTransferParams();
+        this.lastTransferParams = params;
         this.sendingWallet = this.variables_service.current_wallet;
         this._backend_service.sendMoney(params, (job_id: number) => {
             this._ng_zone.run(() => {
@@ -202,12 +206,7 @@ export class SendComponent implements OnDestroy {
         this.form.controls.destinations.push(destination);
     }
 
-    getTransferParams(): {
-        wallet_id: number;
-        destinations: { address: string; asset_id: string; amount: string }[];
-        fee: string;
-        comment: string;
-    } {
+    getTransferParams(): TransferParams {
         const transfer_form_value: TransferFormValue = this.form.getRawValue();
         const {
             current_wallet: { wallet_id },
@@ -232,6 +231,7 @@ export class SendComponent implements OnDestroy {
     handeCloseSendDetailsModal(success: boolean): void {
         this.is_send_details_modal_state = false;
         this.job_id = null;
+        this.lastTransferParams = null;
 
         if (success) {
             const { current_wallet } = this.variables_service;

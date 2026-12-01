@@ -1,28 +1,64 @@
+<p *ngIf="afterFailedPayment" class="mb-1 color-red">
+    {{ 'SWEEP_BELOW.REQUIRED' | translate }}
+</p>
 <p class="mb-1">{{ 'SWEEP_BELOW.EXPLANATION' | translate }}</p>
 <p class="mb-1 word-break-break-all">{{ 'SWEEP_BELOW.ADDRESS' | translate }}: {{ sweepAddress }}</p>
 <p class="mb-1">{{ 'SWEEP_BELOW.FEE' | translate }}: {{ sweepFee }} PDC</p>
-<fieldset class="form__field">
-    <label for="sweep-threshold">{{ 'SWEEP_BELOW.THRESHOLD' | translate }}</label>
-    <input id="sweep-threshold" class="form__field--input" type="text" inputmode="decimal" [formControl]="sweepThreshold" [readonly]="sweepPending || !!sweepResult" />
-</fieldset>
-<p *ngIf="sweepThreshold.touched && !sweepThresholdValid" class="color-red">
-    {{ 'SWEEP_BELOW.INVALID_THRESHOLD' | translate }}
+
+<p *ngIf="autoStatus" class="mb-1 color-primary">
+    {{ autoStatus | translate }}
 </p>
+
 <p class="mb-1">{{ (afterFailedPayment ? 'SWEEP_BELOW.WARNING' : 'SWEEP_BELOW.MANUAL_WARNING') | translate }}</p>
-<fieldset *ngIf="variablesService.appPass" class="form__field">
-    <label for="sweep-password">{{ 'SWEEP_BELOW.PASSWORD' | translate }}</label>
-    <input id="sweep-password" class="form__field--input" type="password" [formControl]="sweepPassword" [readonly]="sweepPending || !!sweepResult" />
-</fieldset>
+
+<ng-container *ngIf="!autoRunning">
+    <fieldset class="form__field">
+        <label for="sweep-threshold">{{ 'SWEEP_BELOW.THRESHOLD' | translate }}</label>
+        <input
+            id="sweep-threshold"
+            class="form__field--input"
+            type="text"
+            inputmode="decimal"
+            [formControl]="sweepThreshold"
+            [readonly]="sweepPending || !!sweepResult"
+        />
+    </fieldset>
+    <p *ngIf="sweepThreshold.touched && !sweepThresholdValid" class="color-red">
+        {{ 'SWEEP_BELOW.INVALID_THRESHOLD' | translate }}
+    </p>
+    <fieldset *ngIf="variablesService.appPass" class="form__field">
+        <label for="sweep-password">{{ 'SWEEP_BELOW.PASSWORD' | translate }}</label>
+        <input
+            id="sweep-password"
+            class="form__field--input"
+            type="password"
+            [formControl]="sweepPassword"
+            [readonly]="sweepPending || !!sweepResult"
+        />
+    </fieldset>
+</ng-container>
+
 <p *ngIf="sweepError" class="color-red">{{ sweepError | translate }}</p>
+
 <p *ngIf="sweepResult" class="color-primary">
     {{ 'SWEEP_BELOW.SUCCESS' | translate: { swept: sweepResult.outs_swept, total: sweepResult.outs_total } }}
     <span class="word-break-break-all">{{ sweepResult.tx_hash }}</span>
 </p>
-<p *ngIf="sweepResult && sweepRemaining > 0" class="mb-1">
+<p *ngIf="sweepTransactions > 0" class="mb-1">
     {{ 'SWEEP_BELOW.REMAINING' | translate: { remaining: sweepRemaining, transactions: sweepTransactions } }}
 </p>
+
 <button
-    *ngIf="!sweepResult || sweepRemaining > 0"
+    *ngIf="autoRunning"
+    type="button"
+    class="outline big w-100"
+    (click)="cancelAuto()"
+>
+    {{ 'SWEEP_BELOW.CANCEL' | translate }}
+</button>
+
+<button
+    *ngIf="canManualSweep"
     type="button"
     class="primary big w-100"
     [disabled]="!sweepThresholdValid || !sweepPasswordValid || sweepPending"
