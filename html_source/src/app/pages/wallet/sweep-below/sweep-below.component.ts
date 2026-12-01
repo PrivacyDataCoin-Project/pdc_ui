@@ -4,7 +4,7 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Wallet } from '@api/models/wallet.model';
 import { BackendService } from '@api/services/backend.service';
 import { TranslateModule } from '@ngx-translate/core';
-import { MIXIN } from '@parts/data/constants';
+import { MIXIN, PRACTICAL_MAX_INPUTS } from '@parts/data/constants';
 import { PDC_ASSET_INFO } from '@parts/data/pdc-assets-info';
 import { VariablesService } from '@parts/services/variables.service';
 import BigNumber from 'bignumber.js';
@@ -101,6 +101,7 @@ export class SweepBelowComponent implements OnInit, OnDestroy {
                     amount,
                     fee: this.sweepFeeAtomic,
                     mixin: this.sweepMixin,
+                    max_inputs: PRACTICAL_MAX_INPUTS,
                     payment_id_hex: '',
                 },
             })

@@ -1044,6 +1044,12 @@ export class BackendService {
             case 'TX_IS_TOO_BIG':
                 error_translate = 'ERRORS.TRANSACTION_IS_TO_BIG';
                 break;
+            case 'TX_HAS_TOO_MANY_INPUTS':
+                error_translate = 'ERRORS.TX_HAS_TOO_MANY_INPUTS';
+                break;
+            case 'TX_HAS_TOO_MANY_OUTPUTS':
+                error_translate = 'ERRORS.TX_HAS_TOO_MANY_OUTPUTS';
+                break;
             case 'DISCONNECTED':
                 error_translate = 'ERRORS.TRANSFER_ATTEMPT';
                 break;

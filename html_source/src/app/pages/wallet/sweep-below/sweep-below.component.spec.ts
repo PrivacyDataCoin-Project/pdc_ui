@@ -54,6 +54,7 @@ describe('SweepBelowComponent', () => {
         expect(request.params.address).toBe('own-address');
         expect(request.params.amount.toFixed()).toBe('2500000000000');
         expect(request.params.fee.toFixed()).toBe('10000000000');
+        expect(request.params.max_inputs).toBe(80);
         component.sweepBelow();
         expect(backend.callWalletRpcAsync).toHaveBeenCalledTimes(1);
         response.next({ result: { tx_hash: 'hash', outs_swept: 5, outs_total: 12 } });
