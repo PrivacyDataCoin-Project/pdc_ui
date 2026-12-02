@@ -100663,6 +100663,28 @@ function defaultCompare(a, b) {
 
 /***/ }),
 
+/***/ 85152:
+/*!*****************************************************************!*\
+  !*** ./node_modules/rxjs/dist/esm/internal/operators/expand.js ***!
+  \*****************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "expand": () => (/* binding */ expand)
+/* harmony export */ });
+/* harmony import */ var _util_lift__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../util/lift */ 41944);
+/* harmony import */ var _mergeInternals__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./mergeInternals */ 99280);
+
+
+function expand(project, concurrent = Infinity, scheduler) {
+  concurrent = (concurrent || 0) < 1 ? Infinity : concurrent;
+  return (0,_util_lift__WEBPACK_IMPORTED_MODULE_0__.operate)((source, subscriber) => (0,_mergeInternals__WEBPACK_IMPORTED_MODULE_1__.mergeInternals)(source, subscriber, project, concurrent, undefined, true, scheduler));
+}
+
+/***/ }),
+
 /***/ 60116:
 /*!*****************************************************************!*\
   !*** ./node_modules/rxjs/dist/esm/internal/operators/filter.js ***!

@@ -6,7 +6,7 @@ import { environment } from './environments/environment';
 import 'lodash';
 import { setupFocusVisibleFallback } from '@parts/utils/focus-visible-fallback';
 
-export const buildTime = '2026-11-15T20:14:59.125Z';
+export const buildTime = '2026-12-01T23:57:54.516Z';
 
 if (environment.production) {
     enableProdMode();

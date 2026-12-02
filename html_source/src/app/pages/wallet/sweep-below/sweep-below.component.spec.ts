@@ -95,6 +95,32 @@ describe('SweepBelowComponent', () => {
         expect(component.sweepResult).toBeUndefined();
         expect(component.sweepPending).toBeFalse();
     });
+
+    it('auto-consolidates until remaining outs are gone and emits finished', () => {
+        const finished: any[] = [];
+        component.finished.subscribe((event) => finished.push(event));
+        component.sweepThreshold.setValue('2.5');
+        component.sweepPassword.setValue('secret');
+        component.startAutoConsolidate();
+        expect(component.autoRunning).toBeTrue();
+        expect(component.autoStatus).toBe('SWEEP_BELOW.AUTO_RUNNING');
+        response.next({ result: { tx_hash: 'hash', outs_swept: 5, outs_total: 5 } });
+        response.complete();
+        expect(component.sweepRemaining).toBe(0);
+        expect(component.autoRunning).toBeFalse();
+        expect(finished).toEqual([{ success: true, transactions: 1 }]);
+    });
+
+    it('cancelAuto stops the loop and emits cancelled', () => {
+        const finished: any[] = [];
+        component.finished.subscribe((event) => finished.push(event));
+        component.sweepThreshold.setValue('2.5');
+        component.sweepPassword.setValue('secret');
+        component.startAutoConsolidate();
+        component.cancelAuto();
+        expect(component.autoRunning).toBeFalse();
+        expect(finished).toEqual([{ success: false, transactions: 0, cancelled: true }]);
+    });
 });
 
 describe('SweepBelowDialogComponent', () => {

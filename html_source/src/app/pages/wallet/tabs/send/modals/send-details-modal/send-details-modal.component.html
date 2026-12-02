@@ -132,19 +132,28 @@
             </div>
 
             <div *ngIf="canSweep" class="mt-2">
-                <button *ngIf="!sweepOpen" type="button" class="outline big w-100" (click)="sweepOpen = true">
+                <p *ngIf="!sweepOpen" class="mb-1 color-red">
+                    {{ 'SWEEP_BELOW.REQUIRED' | translate }}
+                </p>
+                <button *ngIf="!sweepOpen" type="button" class="outline big w-100" (click)="sweepOpen = true; sweepAutoStart = true">
                     {{ 'SWEEP_BELOW.OPEN' | translate }}
                 </button>
                 <pdc-sweep-below
                     *ngIf="sweepOpen"
                     [wallet]="wallet"
                     [afterFailedPayment]="true"
-                    (pendingChange)="sweepPending = $event"
+                    [autoStart]="sweepAutoStart"
+                    (pendingChange)="onSweepPendingChange($event)"
+                    (finished)="onSweepFinished($event)"
                 ></pdc-sweep-below>
             </div>
+
+            <p *ngIf="retryStatus" class="mt-2 color-primary">
+                {{ retryStatus | translate }}
+            </p>
         </div>
         <div class="controls" fxFlex="0 0 auto">
-            <button (click)="event_close.emit(success)" [disabled]="(!isSentSuccess && !isSentFailed) || sweepPending" class="primary big w-100">
+            <button (click)="event_close.emit(success)" [disabled]="closeDisabled" class="primary big w-100">
                 {{ 'Ok' | translate }}
             </button>
         </div>
