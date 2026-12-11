@@ -22,6 +22,7 @@ import { AliasInfo } from '@api/models/alias.model';
 import { parseDeeplinkString } from '@parts/utils/parse-deeplink-string';
 import { DeeplinkModalComponent } from '@parts/modals/deeplink-modal/deeplink-modal.component';
 import { AppSettings } from '@parts/interfaces/app-settings.interface';
+import { SweepConsolidateService } from '@parts/services/sweep-consolidate.service';
 
 @Component({
     selector: 'app-root',
@@ -65,7 +66,8 @@ export class AppComponent implements OnInit, OnDestroy {
         private _matDialog: MatDialog,
         private _apiService: ApiService,
         private _walletsService: WalletsService,
-        private _breakpointObserver: BreakpointObserver
+        private _breakpointObserver: BreakpointObserver,
+        private _sweepConsolidate: SweepConsolidateService
     ) {
         // Theme CSS variables (--main-background, etc.) only exist under
         // .dark/.light. Apply the default before QWebChannel so the preloader
@@ -132,11 +134,26 @@ export class AppComponent implements OnInit, OnDestroy {
                             recursionCloseWallets();
                         });
                     };
-                    if (this.variablesService.appPass) {
-                        this._backendService.storeSecureAppData(saveFunction);
-                    } else {
-                        saveFunction();
-                    }
+                    // Stop background consolidation before closing wallets on quit.
+                    const safeQuit = (): void => {
+                        this._sweepConsolidate.cancelAndWait$().subscribe({
+                            next: () => {
+                                if (this.variablesService.appPass) {
+                                    this._backendService.storeSecureAppData(saveFunction);
+                                } else {
+                                    saveFunction();
+                                }
+                            },
+                            error: () => {
+                                if (this.variablesService.appPass) {
+                                    this._backendService.storeSecureAppData(saveFunction);
+                                } else {
+                                    saveFunction();
+                                }
+                            },
+                        });
+                    };
+                    safeQuit();
 
                     this.onQuitRequest = true;
                 });

@@ -10,6 +10,7 @@ import { ResultAliasByAddress } from '@api/models/rpc.models';
 import { map, switchMap, take } from 'rxjs/operators';
 import { forkJoin, Observable, of } from 'rxjs';
 import { WalletInfo } from '@api/models/wallet-info.model';
+import { SweepConsolidateService } from '@parts/services/sweep-consolidate.service';
 
 @Injectable({
     providedIn: 'root',
@@ -58,7 +59,8 @@ export class WalletsService {
         private _variablesService: VariablesService,
         private _translateService: TranslateService,
         private _router: Router,
-        private _ngZone: NgZone
+        private _ngZone: NgZone,
+        private _sweepConsolidate: SweepConsolidateService
     ) {
         this._variablesService.currentPriceForAssets$.subscribe((value) => {
             this.wallets.forEach((wallet: Wallet) => {
@@ -206,26 +208,34 @@ export class WalletsService {
     }
 
     closeWallet(wallet_id: number): void {
-        const callback = async (): Promise<void> => {
-            this.wallets = this.wallets.filter((w) => w.wallet_id !== wallet_id);
+        const doClose = (): void => {
+            const callback = async (): Promise<void> => {
+                this.wallets = this.wallets.filter((w) => w.wallet_id !== wallet_id);
 
-            await this._ngZone.run(async () => {
-                let url = '/';
-                if (this.wallets.length > 0) {
-                    this.currentWallet = this.wallets[0];
-                    url = '/wallet/';
-                } else {
-                    this._variablesService.setCurrentWallet(null);
-                }
-                if (this._variablesService.appPass) {
-                    this._backendService.storeSecureAppData();
-                }
-                this.persistOpenWalletList();
-                await this._router.navigate([url]);
-            });
+                await this._ngZone.run(async () => {
+                    let url = '/';
+                    if (this.wallets.length > 0) {
+                        this.currentWallet = this.wallets[0];
+                        url = '/wallet/';
+                    } else {
+                        this._variablesService.setCurrentWallet(null);
+                    }
+                    if (this._variablesService.appPass) {
+                        this._backendService.storeSecureAppData();
+                    }
+                    this.persistOpenWalletList();
+                    await this._router.navigate([url]);
+                });
+            };
+
+            this._backendService.closeWallet(wallet_id, callback);
         };
 
-        this._backendService.closeWallet(wallet_id, callback);
+        // Finish / stop background consolidation before tearing down the wallet RPC.
+        this._sweepConsolidate.cancelAndWait$(wallet_id).subscribe({
+            next: () => doClose(),
+            error: () => doClose(),
+        });
     }
 
     /**

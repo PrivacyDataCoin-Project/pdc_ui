@@ -1,0 +1,42 @@
+<div *ngIf="status$ | async as status" class="sweep-banner" role="status" aria-live="polite">
+    <div class="sweep-banner__text">
+        <ng-container *ngIf="status.running; else finished">
+            <p class="sweep-banner__title">{{ 'SWEEP_BELOW.BANNER_RUNNING' | translate }}</p>
+            <p class="sweep-banner__detail">
+                {{
+                    'SWEEP_BELOW.QUEUE_PROGRESS'
+                        | translate
+                            : {
+                                  transactions: status.transactions,
+                                  planned: status.plannedBatches || '?',
+                                  remaining: status.remaining
+                              }
+                }}
+            </p>
+            <p *ngIf="status.lastTxHash" class="sweep-banner__hash word-break-break-all">
+                {{ 'SWEEP_BELOW.BANNER_LAST_TX' | translate }}: {{ status.lastTxHash }}
+            </p>
+        </ng-container>
+        <ng-template #finished>
+            <p *ngIf="status.cancelled" class="sweep-banner__title">{{ 'SWEEP_BELOW.BANNER_CANCELLED' | translate }}</p>
+            <p *ngIf="!status.cancelled && status.error" class="sweep-banner__title">
+                {{ status.error | translate }}
+            </p>
+            <p *ngIf="!status.cancelled && !status.error" class="sweep-banner__title">
+                {{ 'SWEEP_BELOW.BANNER_DONE' | translate: { transactions: status.transactions } }}
+            </p>
+            <p *ngIf="status.remaining > 0" class="sweep-banner__detail">
+                {{ 'SWEEP_BELOW.REMAINING' | translate: { remaining: status.remaining, transactions: status.transactions } }}
+            </p>
+        </ng-template>
+    </div>
+
+    <div class="sweep-banner__actions">
+        <button *ngIf="status.running" type="button" class="outline" (click)="cancel()">
+            {{ 'SWEEP_BELOW.CANCEL' | translate }}
+        </button>
+        <button *ngIf="!status.running" type="button" class="outline" (click)="dismiss()">
+            {{ 'SWEEP_BELOW.BANNER_DISMISS' | translate }}
+        </button>
+    </div>
+</div>
