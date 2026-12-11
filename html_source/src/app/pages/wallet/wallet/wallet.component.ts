@@ -15,6 +15,8 @@ import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Rout
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { SweepBelowDialogComponent } from '../sweep-below/sweep-below-dialog.component';
+import { SweepConsolidateService } from '@parts/services/sweep-consolidate.service';
+import { ModalService } from '@parts/services/modal.service';
 
 interface Tab {
     id: string;
@@ -122,6 +124,8 @@ export class WalletComponent implements OnInit, OnDestroy {
     loader = true;
 
     private readonly _matDialog: MatDialog = inject(MatDialog);
+    private readonly _sweepConsolidate = inject(SweepConsolidateService);
+    private readonly _modalService = inject(ModalService);
 
     get isShowMigrateAlert(): boolean {
         const { current_wallet, daemon_state } = this.variablesService;
@@ -324,6 +328,11 @@ export class WalletComponent implements OnInit, OnDestroy {
     openSweepBelow(): void {
         const wallet = this.variablesService.current_wallet;
         if (!wallet || !this.walletLoaded || wallet.is_watch_only) {
+            return;
+        }
+        const status = this._sweepConsolidate.status;
+        if (status.running && status.walletId === wallet.wallet_id) {
+            this._modalService.prepareModal('info', 'SWEEP_BELOW.BANNER_ALREADY_RUNNING');
             return;
         }
         this._matDialog.open(SweepBelowDialogComponent, { data: wallet });

@@ -60,6 +60,7 @@ import { GetLogoByAssetInfoPipe } from '@parts/pipes/get-logo-by-asset-info.pipe
 import { ShieldTestnetComponent } from '@parts/components/shield-testnet/shield-testnet.component';
 import { VisibilityBalanceButtonComponent } from '@parts/components/visibility-balance-button/visibility-balance-button.component';
 import { MigrateAlertComponent } from '@parts/components/migrate-alert/migrate-alert.component';
+import { SweepProgressBannerComponent } from '@parts/components/sweep-progress-banner/sweep-progress-banner.component';
 import { AliasControlsComponent } from '@parts/components/alias-controls/alias-controls.component';
 import { IsVisibleControlErrorPipe } from '@parts/pipes/is-visible-control-error.pipe';
 import { WrapInformationComponent } from './tabs/send/components/wrap-information/wrap-information.component';
@@ -147,6 +148,7 @@ import { TransactionDetailsComponent } from '@parts/components/transaction-detai
         ShieldTestnetComponent,
         VisibilityBalanceButtonComponent,
         MigrateAlertComponent,
+        SweepProgressBannerComponent,
         AliasControlsComponent,
         IsVisibleControlErrorPipe,
         WrapInformationComponent,
