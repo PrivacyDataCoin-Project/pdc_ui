@@ -119,6 +119,7 @@ export enum Commands {
     get_log_files_size = 'get_log_files_size',
     clear_log_files = 'clear_log_files',
     get_network_type = 'get_network_type',
+    verify_assets_whitelist = 'verify_assets_whitelist',
     get_version = 'get_version',
     get_tx_pool_info = 'get_tx_pool_info',
     get_recent_transfers = 'get_recent_transfers',
@@ -650,6 +651,31 @@ export class BackendService {
 
     getDefaultFee(callback): void {
         this.runCommand(Commands.get_default_fee, {}, callback);
+    }
+
+    /**
+     * Verify assets_whitelist.json (PDC: signature field in JSON body) via Qt crypto.
+     * Passes the full UTF-8 body as base64; native code parses assets + signature.
+     */
+    verifyAssetsWhitelist(body: ArrayBuffer): Observable<boolean> {
+        return new Observable<boolean>((observer) => {
+            if (!this.backendObject?.[Commands.verify_assets_whitelist]) {
+                observer.error(new Error('Asset whitelist signature verification is unavailable'));
+                return;
+            }
+
+            let binaryBody = '';
+            for (const byte of new Uint8Array(body)) {
+                binaryBody += String.fromCharCode(byte);
+            }
+
+            this.backendObject[Commands.verify_assets_whitelist](btoa(binaryBody), (verified: boolean) => {
+                this.ngZone.run(() => {
+                    observer.next(verified === true);
+                    observer.complete();
+                });
+            });
+        });
     }
 
     setBackendLocalization(strings: string[], language_title: string, callback?): void {
